@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+
+    <script src="https://cdn.jsdelivr.net/npm/tabletop@1.6.0/tabletop.min.js"></script>
+<script>
+  window.onload = function() {
+    Tabletop.init({
+      key: '1Dp9F9A5HWriQ9p2FuavVY5r6N-bQR9kAjdVcMOHcz1M',  // sostituisci con il tuo ID
+      callback: function(data, tabletop) {
+        console.log(data); // Stampa i dati su console per verifica
+        // Qui puoi scrivere codice per mostrare i dati nella tua pagina,
+        // esempio: stampa il primo nome in un elemento HTML.
+        if(data.length > 0) {
+          document.getElementById('nomePrimo').textContent = data[0].Nome;
+        }
+      },
+      simpleSheet: true
+    });
+  };
+</script>
+<div>Primo nome: <span id="nomePrimo"></span></div>
+
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cashflow Intelligente Svizzera 2025</title>
@@ -554,5 +575,7 @@
     </div>
 
     <script src="app.js"></script>
+
+    
 </body>
 </html>
