@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashflow Intelligente Svizzera 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title">CASHFLOW INTELLIGENTE SVIZZERA 2025</h1>
+                <div class="header-time" id="currentTime"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-buttons">
+                <button class="btn btn--primary nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="btn btn--outline nav-btn" data-section="administrators">Amministratori</button>
+                <button class="btn btn--outline nav-btn" data-section="shared-expenses">Spese Condivise</button>
+                <button class="btn btn--outline nav-btn" data-section="charts">Grafici</button>
+                <button class="btn btn--outline nav-btn" data-section="cashflow-detail">Dettaglio Cashflow</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card" id="kpi-entrate">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">Entrate Totali</h3>
+                            <div class="kpi-value">CHF 0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card" id="kpi-spese">
+                        <div class="kpi-icon">💸</div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">Spese Totali</h3>
+                            <div class="kpi-value">CHF 0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card" id="kpi-netto">
+                        <div class="kpi-icon">📈</div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">Netto Anno</h3>
+                            <div class="kpi-value">CHF 0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card" id="kpi-liquidita">
+                        <div class="kpi-icon">🏦</div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">Liquidità CHF</h3>
+                            <div class="kpi-value">CHF 0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Charts -->
+                <div class="dashboard-charts">
+                    <div class="charts-row">
+                        <div class="card chart-card">
+                            <div class="card__header">
+                                <h3>Distribuzione Entrate per Amministratore</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="dashboardPieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="card__header">
+                                <h3>Trend Mensile Netto</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="dashboardTrendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="charts-row">
+                        <div class="card chart-card">
+                            <div class="card__header">
+                                <h3>Confronto Trimestrale</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="dashboardQuarterlyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="card__header">
+                                <h3>Tassi di Cambio</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="rates-grid">
+                                    <div class="rate-item" id="rate-eur-chf">
+                                        <div class="rate-pair">EUR/CHF</div>
+                                        <div class="rate-value">1.0800</div>
+                                        <div class="rate-change positive">+0.0012</div>
+                                    </div>
+                                    <div class="rate-item" id="rate-usd-chf">
+                                        <div class="rate-pair">USD/CHF</div>
+                                        <div class="rate-value">0.9200</div>
+                                        <div class="rate-change negative">-0.0008</div>
+                                    </div>
+                                    <div class="rate-item" id="rate-eur-usd">
+                                        <div class="rate-pair">EUR/USD</div>
+                                        <div class="rate-value">1.1700</div>
+                                        <div class="rate-change positive">+0.0021</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Administrators Section - COMPLETAMENTE RIDISEGNATA -->
+            <section id="administrators" class="section">
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button class="btn btn--primary admin-tab active" data-admin="Dario">👤 Dario</button>
+                    <button class="btn btn--outline admin-tab" data-admin="Sara">👤 Sara</button>
+                    <button class="btn btn--outline admin-tab" data-admin="Karim">👤 Karim</button>
+                </div>
+
+                <!-- Admin Calendar Content -->
+                <div class="admin-calendar-container">
+                    <div class="admin-calendar-header">
+                        <div class="calendar-controls">
+                            <div class="currency-selector">
+                                <label class="form-label">Valuta Principale:</label>
+                                <select class="form-control admin-currency-select" id="admin-currency">
+                                    <option value="CHF">CHF - Franco Svizzero</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="USD">USD - Dollaro USA</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--primary add-transaction-btn" id="add-transaction-btn">
+                                ➕ Aggiungi Transazione
+                            </button>
+                        </div>
+                        <div class="admin-quick-stats" id="admin-quick-stats">
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="admin-total-income">CHF 0</div>
+                                <div class="quick-stat-label">Entrate Anno</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="admin-total-expenses">CHF 0</div>
+                                <div class="quick-stat-label">Spese Anno</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="admin-net-year">CHF 0</div>
+                                <div class="quick-stat-label">Netto Anno</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Le 12 card dei mesi verranno generate dinamicamente -->
+                    </div>
+
+                    <!-- Multi-Currency Analysis -->
+                    <div class="multicurrency-analysis">
+                        <h3>📊 Analisi Multi-Valuta</h3>
+                        <div class="currency-breakdown" id="currency-breakdown">
+                            <div class="currency-item">
+                                <div class="currency-header">
+                                    <span class="currency-flag">🇨🇭</span>
+                                    <span class="currency-name">CHF</span>
+                                </div>
+                                <div class="currency-values">
+                                    <div class="currency-amount" id="chf-total">CHF 0</div>
+                                    <div class="currency-chart">
+                                        <div class="chart-container" style="position: relative; height: 80px;">
+                                            <canvas id="chf-mini-chart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="currency-item">
+                                <div class="currency-header">
+                                    <span class="currency-flag">🇪🇺</span>
+                                    <span class="currency-name">EUR</span>
+                                </div>
+                                <div class="currency-values">
+                                    <div class="currency-amount" id="eur-total">EUR 0</div>
+                                    <div class="currency-chart">
+                                        <div class="chart-container" style="position: relative; height: 80px;">
+                                            <canvas id="eur-mini-chart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="currency-item">
+                                <div class="currency-header">
+                                    <span class="currency-flag">🇺🇸</span>
+                                    <span class="currency-name">USD</span>
+                                </div>
+                                <div class="currency-values">
+                                    <div class="currency-amount" id="usd-total">USD 0</div>
+                                    <div class="currency-chart">
+                                        <div class="chart-container" style="position: relative; height: 80px;">
+                                            <canvas id="usd-mini-chart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shared Expenses Section -->
+            <section id="shared-expenses" class="section">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Spese Condivise</h2>
+                        <button class="btn btn--secondary add-shared-expense-btn">Aggiungi Spesa</button>
+                    </div>
+                    <div class="card__body">
+                        <div class="spreadsheet-container">
+                            <table class="spreadsheet shared-expenses-table">
+                                <thead>
+                                    <tr>
+                                        <th>Categoria</th>
+                                        <th>Gen</th>
+                                        <th>Feb</th>
+                                        <th>Mar</th>
+                                        <th>Apr</th>
+                                        <th>Mag</th>
+                                        <th>Giu</th>
+                                        <th>Lug</th>
+                                        <th>Ago</th>
+                                        <th>Set</th>
+                                        <th>Ott</th>
+                                        <th>Nov</th>
+                                        <th>Dic</th>
+                                        <th>Totale</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="shared-expenses-body">
+                                    <!-- Dynamic content will be generated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section id="charts" class="section">
+                <div class="detailed-charts">
+                    <div class="charts-grid">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Cashflow Cumulativo Annuale</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="cumulativeChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Distribuzione Spese per Categoria</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="categoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Performance Amministratori</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="performanceChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Breakdown Entrate/Spese</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="waterfallChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Volatilità Tassi di Cambio</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="volatilityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Trend Analysis con Proiezioni</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="projectionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cashflow Detail Section -->
+            <section id="cashflow-detail" class="section">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Dettaglio Cashflow</h2>
+                        <div class="detail-controls">
+                            <button class="btn btn--secondary export-csv-btn">Export CSV</button>
+                            <button class="btn btn--secondary export-pdf-btn">Export PDF</button>
+                        </div>
+                    </div>
+                    <div class="card__body">
+                        <!-- Filters -->
+                        <div class="filters-section">
+                            <div class="filters-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Amministratore</label>
+                                    <select class="form-control" id="filter-admin">
+                                        <option value="">Tutti</option>
+                                        <option value="Dario">Dario</option>
+                                        <option value="Sara">Sara</option>
+                                        <option value="Karim">Karim</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Categoria</label>
+                                    <select class="form-control" id="filter-category">
+                                        <option value="">Tutte</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tipo</label>
+                                    <select class="form-control" id="filter-type">
+                                        <option value="">Tutti</option>
+                                        <option value="income">Entrate</option>
+                                        <option value="expense">Spese</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Ricerca</label>
+                                    <input type="text" class="form-control" id="filter-search" placeholder="Cerca transazioni...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary Cards -->
+                        <div class="summary-cards">
+                            <div class="summary-card">
+                                <div class="summary-label">Transazioni Filtrate</div>
+                                <div class="summary-value" id="filtered-count">0</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-label">Totale Entrate</div>
+                                <div class="summary-value" id="filtered-income">CHF 0</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-label">Totale Spese</div>
+                                <div class="summary-value" id="filtered-expenses">CHF 0</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="summary-label">Netto</div>
+                                <div class="summary-value" id="filtered-net">CHF 0</div>
+                            </div>
+                        </div>
+
+                        <!-- Transactions Table -->
+                        <div class="transactions-container">
+                            <table class="transactions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Amministratore</th>
+                                        <th>Categoria</th>
+                                        <th>Sottocategoria</th>
+                                        <th>Tipo</th>
+                                        <th>Importo</th>
+                                        <th>Valuta</th>
+                                        <th>Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-body">
+                                    <!-- Dynamic content will be generated here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination">
+                            <button class="btn btn--outline pagination-btn" id="prev-page">Precedente</button>
+                            <span class="pagination-info" id="page-info">Pagina 1 di 1</span>
+                            <button class="btn btn--outline pagination-btn" id="next-page">Successiva</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modal per Aggiungi Transazione - NUOVO DESIGN ELEGANTE -->
+    <div id="add-transaction-modal" class="modal hidden">
+        <div class="modal-content transaction-modal">
+            <div class="modal-header">
+                <h3>💰 Aggiungi Nuova Transazione</h3>
+                <button class="btn btn--sm close-modal">&times;</button>
+            </div>
+            <div class="modal-body transaction-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">📅 Data</label>
+                        <input type="date" class="form-control" id="transaction-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">💱 Valuta</label>
+                        <select class="form-control" id="transaction-currency">
+                            <option value="CHF">CHF - Franco Svizzero</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="USD">USD - Dollaro USA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">📝 Descrizione</label>
+                    <input type="text" class="form-control" id="transaction-description" placeholder="Inserisci una descrizione dettagliata..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">🏷️ Categoria</label>
+                        <select class="form-control" id="category-select" required>
+                            <option value="">Seleziona categoria...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🔖 Sottocategoria</label>
+                        <input type="text" class="form-control" id="subcategory-input" placeholder="Specifica sottocategoria...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">📊 Tipo Transazione</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="type-income" name="transaction-type" value="income" checked>
+                            <label for="type-income" class="radio-label income">
+                                <span class="radio-icon">💚</span>
+                                <span class="radio-text">Entrata</span>
+                            </label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="type-expense" name="transaction-type" value="expense">
+                            <label for="type-expense" class="radio-label expense">
+                                <span class="radio-icon">🔴</span>
+                                <span class="radio-text">Spesa</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">💰 Importo</label>
+                    <div class="amount-input-container">
+                        <input type="number" step="0.01" min="0" class="form-control amount-input" id="transaction-amount" placeholder="0.00" required>
+                        <span class="currency-display" id="amount-currency-display">CHF</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">📋 Note</label>
+                    <textarea class="form-control" id="transaction-notes" rows="3" placeholder="Note aggiuntive opzionali..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary cancel-transaction">❌ Annulla</button>
+                <button class="btn btn--outline continue-transaction">➕ Aggiungi e Continua</button>
+                <button class="btn btn--primary confirm-transaction">✅ Aggiungi e Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal per Dettagli Mese -->
+    <div id="month-details-modal" class="modal hidden">
+        <div class="modal-content month-details-modal">
+            <div class="modal-header">
+                <h3 id="month-title">Dettagli Mese</h3>
+                <button class="btn btn--sm close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="month-details-content">
+                <!-- Contenuto dinamico -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary close-month-details">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Shared Expenses -->
+    <div id="add-row-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Aggiungi Nuova Spesa Condivisa</h3>
+                <button class="btn btn--sm close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Categoria</label>
+                    <select class="form-control" id="shared-category-select">
+                        <option value="">Seleziona categoria...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary cancel-add-row">Annulla</button>
+                <button class="btn btn--primary confirm-add-row">Aggiungi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
